@@ -4,12 +4,11 @@
 
 #include <iostream>
 #include <string>
+#include <utility>
 #include <vector>
 
 using namespace std;
 using namespace stlab;
-
-/**************************************************************************************************/
 
 /*
     sum is an example of an accumulating "co-routine". It will await for values, keeping an 
@@ -21,22 +20,20 @@ struct sum {
 
     void await(int n) { _sum += n; }
 
-    string yield() { _state = process_state::await; return to_string(_sum); }
+    int yield() { _state = process_state::await; return _sum; }
 
     void close() { _state = process_state::yield; }
 
-    process_state state() const { return _state; }
+    auto state() const { return _state; }
 };
 
 int main() {
-    channel<int> aggregate; // create a channel that we will use to accumulate values
-
     /*
-        For all copies of the channel we need a single, common, receiver. To get that we
-        pipe the channel to a identity lambda. This currently creates an inneficency as this
-        identiy is going  to be scheduled in the tasking system.
+        Create a channel to aggregate our values.
     */
-    auto receiver = aggregate | [](auto x){ return x; };
+    sender<int> aggregate;
+    receiver<int> receiver;
+    tie(aggregate, receiver) = channel<int>();
 
     /*
         Create a vector to hold all the futures for each result as it is piped to channel.
@@ -45,13 +42,16 @@ int main() {
     vector<stlab::future<void>> results;
 
     for (int n = 0; n != 10; ++n) {
-        // Asyncrounously generate a bunch of values.
+        // Asynchronously generate a bunch of values.
         results.emplace_back(async(default_scheduler(), [_n = n]{ return _n; })
             // Then send those values into a copy of the channel
-            .then([_aggregate = aggregate](int n){ _aggregate(n); }));
+            .then([_aggregate = aggregate](int n) {
+                _aggregate(n);
+            }));
     }
     // Now it is safe to close (or destruct) this channel, all the copies remain open.
     aggregate.close();
+
     auto pipe = receiver
         /*
             The receiver is our common end point - we attach the vector of futures to it (another)
@@ -62,9 +62,12 @@ int main() {
         // Then we can pipe the values to our accumulator
         | sum()
         // And pipe the final value to a lambda to print it.
-        | [](string s){ cout << s << endl; };
+        // Returning void from the pipe will mark it as ready.
+        | [](auto x){ cout << x << endl; };
 
-    // Wait for everthing to execute (just for demonstration)
+    receiver.set_ready(); // close this end of the pipe
+
+    // Wait for everything to execute (just for demonstration)
     sleep(100);
 }
 ```
