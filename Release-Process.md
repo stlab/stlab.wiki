@@ -1,7 +1,7 @@
-- `stlab/libraries`
-  - `develop` &rarr; `coverity`
-    - Clean up any outstanding issues
-  - `develop` &rarr; `master`
-- `stlab/stlab.github.io`
-  - `./about.sh && git commit && git push`
-  - `develop` &rarr; `master`
+1. `stlab/libraries`
+   1. `develop` &rarr; `coverity`
+       1. Clean up any outstanding issues
+   1. `develop` &rarr; `master`
+1. `stlab/stlab.github.io`
+   1. `./about.sh && git commit && git push`
+   1. `develop` &rarr; `master`
