@@ -3,5 +3,5 @@
     - Clean up any outstanding issues
   - `develop` &rarr; `master`
 - `stlab/stlab.github.io`
-  - `./about.sh` && git commit && git push
+  - `./about.sh && git commit && git push`
   - `develop` &rarr; `master`
