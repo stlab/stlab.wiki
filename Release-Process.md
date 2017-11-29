@@ -5,6 +5,7 @@
    1. `develop` &rarr; `master`
    1. Make a new tag for the release
 1. `stlab/stlab.github.io`
+   1. `gem update` and `bundle update` before building the docs to make sure they look as expected.
    1. `master` &rarr; `develop` (to pull in any hot fixes over the previous release.)
    1. `./about.sh && git commit && git push`
    1. `develop` &rarr; `master`
