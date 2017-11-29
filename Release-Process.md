@@ -1,8 +1,10 @@
 1. `stlab/libraries`
+   1. `master` &rarr; `develop` (to pull in any hot fixes over the previous release.)
    1. `develop` &rarr; `coverity`
        1. Clean up any outstanding issues
    1. `develop` &rarr; `master`
    1. Make a new tag for the release
 1. `stlab/stlab.github.io`
+   1. `master` &rarr; `develop` (to pull in any hot fixes over the previous release.)
    1. `./about.sh && git commit && git push`
    1. `develop` &rarr; `master`
