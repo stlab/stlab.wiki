@@ -1,6 +1,7 @@
 1. `stlab/libraries`
    1. `master` &rarr; `develop` (to pull in any hot fixes over the previous release.)
-   1. Bump `develop`'s `version.hpp`
+   1. Bump `develop`'s `version.hpp` and CMakeLists.txt version
+   1. Update CHANGES.md with all recent changes
    1. `develop` &rarr; `coverity`
        1. Clean up any outstanding issues
    1. `develop` &rarr; `master`
