@@ -50,3 +50,42 @@ int main() {
     cout << "End of function\n";
 }
 ```
+
+Alternative suggestion for avoiding double `(())` in macro call and allows defining capture scope
+```
+enum class defer_adder {};
+template <typename CB> struct defer final {
+    defer(CB&& _cb) : cb{ std::forward<CB>(_cb) } {}
+    ~defer() {
+        try {
+            cb();
+        }
+        catch (...) {
+        }
+    }
+private:
+    CB cb;
+};
+
+template <typename CB> auto operator+(defer_adder, CB&& cb) { return defer<CB>{std::forward<CB>(cb)}; }
+
+#define DEFER_CONCAT2(X, Y) X ## Y
+#define DEFER_CONCAT(X, Y) DEFER_CONCAT2(X, Y)
+#define DEFER(...) const auto DEFER_CONCAT(defer_, __LINE__) = defer_adder{} + [__VA_ARGS__]() mutable
+
+int main(int argc, char* argv[]) {
+    std::cout << argc << std::endl;
+    DEFER(&argc) {
+        std::cout << argc << std::endl;
+        --argc;
+        std::cout << argc << std::endl;
+    };
+    DEFER(&) {
+        std::cout << argc << std::endl;
+        argc -= 3;
+        std::cout << argc << std::endl;
+    };
+    std::cout << argc << std::endl;
+    return 0;
+}
+```
