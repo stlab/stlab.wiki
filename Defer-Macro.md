@@ -52,7 +52,7 @@ int main() {
 ```
 
 Alternative suggestion for avoiding double `(())` in macro call and allows defining capture scope
-```
+```cpp
 enum class defer_adder {};
 template <typename CB> struct defer final {
     defer(CB&& _cb) : cb{ std::forward<CB>(_cb) } {}
