@@ -52,6 +52,7 @@ int main() {
 ```
 
 Alternative suggestion for avoiding double `(())` in macro call and allows defining capture scope
+(would probably benefit from the `std::enable_if_t<std::is_nothrow_invocable_v<F>>>` of the above example)
 ```cpp
 enum class defer_adder {};
 template <typename CB> struct defer final {
