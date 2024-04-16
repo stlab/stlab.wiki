@@ -102,6 +102,7 @@ template <typename CB> struct defer final {
 private:
     defer(const defer&) = delete;
     defer& operator=(const defer&) = delete;
+    defer(defer&&) = delete;
     defer& operator=(defer&&) = delete;
     CB _cb;
 };
