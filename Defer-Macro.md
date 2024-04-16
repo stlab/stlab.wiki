@@ -90,3 +90,23 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 ```
+
+perhaps a hybrid like this?
+```cpp
+enum class defer_adder {};
+template <typename CB> struct defer final {
+    defer(CB&& _cb) : cb{ std::forward<CB>(_cb) } {
+        static_assert(std::is_nothrow_invocable_v<CB>);
+        static_assert(std::is_same_v<std::invoke_result_t<CB>, void>);
+    }
+    ~defer() { cb(); }
+private:
+    CB cb;
+};
+
+template <typename CB> auto operator+(defer_adder, CB&& cb) { return defer<CB>{std::forward<CB>(cb)}; }
+
+#define DEFER_CONCAT2(X, Y) X ## Y
+#define DEFER_CONCAT(X, Y) DEFER_CONCAT2(X, Y)
+#define DEFER(...) const auto DEFER_CONCAT(defer_, __LINE__) = defer_adder{} + [__VA_ARGS__]() mutable noexcept
+```
