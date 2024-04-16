@@ -95,10 +95,9 @@ perhaps a hybrid like this?
 ```cpp
 enum class defer_adder {};
 template <typename CB> struct defer final {
-    defer(CB&& _cb) : cb{ std::forward<CB>(_cb) } {
-        static_assert(std::is_nothrow_invocable_v<CB>);
-        static_assert(std::is_same_v<std::invoke_result_t<CB>, void>);
-    }
+    static_assert(std::is_nothrow_invocable_v<CB>);
+    static_assert(std::is_same_v<std::invoke_result_t<CB>, void>);
+    defer(CB&& _cb) : cb{ std::forward<CB>(_cb) } {}
     ~defer() { cb(); }
 private:
     CB cb;
