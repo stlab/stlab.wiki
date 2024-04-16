@@ -100,6 +100,8 @@ template <typename CB> struct defer final {
     defer(CB&& _cb) : cb{ std::forward<CB>(_cb) } {}
     ~defer() { cb(); }
 private:
+    defer(const defer&) = delete;
+    defer& operator=(const defer&) = delete;
     CB cb;
 };
 
