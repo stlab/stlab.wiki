@@ -97,7 +97,7 @@ enum class defer_adder {};
 template <typename CB> struct defer final {
     static_assert(std::is_nothrow_invocable_v<CB>);
     static_assert(std::is_same_v<std::invoke_result_t<CB>, void>);
-    defer(CB&& cb) : _cb{ std::forward<CB>(cb) } {}
+    explicit defer(CB&& cb) : _cb{ std::forward<CB>(cb) } {}
     ~defer() { _cb(); }
 private:
     defer(const defer&) = delete;
