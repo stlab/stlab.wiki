@@ -97,13 +97,13 @@ enum class defer_adder {};
 template <typename CB> struct defer final {
     static_assert(std::is_nothrow_invocable_v<CB>);
     static_assert(std::is_same_v<std::invoke_result_t<CB>, void>);
-    defer(CB&& _cb) : cb{ std::forward<CB>(_cb) } {}
-    ~defer() { cb(); }
+    defer(CB&& cb) : _cb{ std::forward<CB>(cb) } {}
+    ~defer() { _cb(); }
 private:
     defer(const defer&) = delete;
     defer& operator=(const defer&) = delete;
     defer& operator=(defer&&) = delete;
-    CB cb;
+    CB _cb;
 };
 
 template <typename CB> auto operator+(defer_adder, CB&& cb) { return defer<CB>{std::forward<CB>(cb)}; }
